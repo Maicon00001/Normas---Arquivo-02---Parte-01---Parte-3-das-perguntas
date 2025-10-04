@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Normas da Corregedoria (Questões 101-150)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .answer-block {
+            display: none;
+            transition: all 0.5s ease-in-out;
+        }
+        .answer-block.show {
+            display: block;
+        }
+        .correct-answer {
+            background-color: #d1fae5; /* green-100 */
+        }
+        .incorrect-answer {
+             background-color: #fee2e2; /* red-100 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <div class="container mx-auto p-4 sm:p-6 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-800">Quiz - Normas da Corregedoria TJ-SP</h1>
+            <p class="text-gray-600 mt-2">Teste seus conhecimentos com as questões de 101 a 150.</p>
+        </header>
+
+        <main id="quiz-container" class="space-y-6">
+            <!-- As questões serão inseridas aqui pelo JavaScript -->
+        </main>
+
+        <footer class="text-center mt-8">
+            <button id="submit-btn" class="bg-indigo-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-indigo-700 transition-colors duration-300 shadow-lg">
+                Verificar Respostas
+            </button>
+        </footer>
+    </div>
+
+    <script>
+        const quizData = [
+            // Questão 101
+            {
+                question: "101. O Corregedor Geral da Justiça, em visita a uma comarca, foi informado de que o Juiz Corregedor Permanente local, Dr. Silva, havia editado uma ordem de serviço reorganizando o fluxo de trabalho do cartório, mas não a encaminhou para a Corregedoria Geral. A conduta do Dr. Silva está:",
+                options: [
+                    "Correta, pois ordens de serviço são atos de gestão interna e não necessitam de revisão.",
+                    "Incorreta, pois todas as ordens de serviço editadas pelo Juiz Corregedor Permanente devem ser encaminhadas à Corregedoria Geral da Justiça para revisão hierárquica.",
+                    "Correta, desde que a ordem de serviço tenha sido aprovada pelos servidores da unidade.",
+                    "Incorreta, pois ordens de serviço só podem ser editadas pelo Corregedor Geral da Justiça.",
+                    "Correta, pois o encaminhamento só é necessário se a ordem de serviço implicar em alteração de competência.",
+                    "Incorreta, pois a ordem de serviço deveria ter sido submetida previamente à aprovação do Conselho Superior da Magistratura."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 5º, § 2º",
+                    transcription: "As ordens de serviço e demais atos administrativos editados pelo Juiz Corregedor Permanente serão encaminhados à Corregedoria Geral da Justiça para REVISÃO HIERÁRQUICA.",
+                    page: "04"
+                }
+            },
+            // Questão 102
+            {
+                question: "102. Uma sindicância foi instaurada contra o servidor Flávio. Após a decisão final, que lhe aplicou uma pena de suspensão, ele interpôs recurso eletronicamente. O Juiz Corregedor Permanente manteve sua decisão. Como os autos devem ser encaminhados à Corregedoria Geral da Justiça?",
+                options: [
+                    "Os autos não são remetidos, pois a decisão do Juiz Corregedor Permanente é final após a análise do recurso.",
+                    "Excepcionalmente por funcionalidade de redistribuição.",
+                    "Por e-mail institucional, com a decisão e o recurso anexados em formato PDF.",
+                    "Os autos físicos devem ser materializados e enviados por malote.",
+                    "Apenas a decisão é comunicada à CGJ, e os autos permanecem na origem.",
+                    "Por meio de ofício, solicitando a avocação do processo pela instância superior."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 17",
+                    transcription: "Eventuais recursos serão interpostos ELETRONICamente e, após mantida a decisão (...) remetidos à Corregedoria Geral da Justiça, EXCEPCIONALMENTE por funcionalidade de REDISTRIBUIÇÃO.",
+                    page: "29"
+                }
+            },
+            // Questão 103
+            {
+                question: "103. O servidor Ricardo, com dúvida sobre a aplicação de uma norma, fez uma consulta ao seu chefe, que, por sua vez, a encaminhou ao Juiz Corregedor Permanente. O juiz apreciou a consulta e proferiu sua decisão, mas não a submeteu à Corregedoria Geral da Justiça, por entender que a dúvida não era fundada. A conduta do juiz está:",
+                options: [
+                    "Incorreta, pois toda e qualquer decisão sobre consulta de interpretação de norma deve ser submetida à CGJ.",
+                    "Correta, pois a submissão da decisão à CGJ só é obrigatória se houver dúvida fundada e devidamente justificada.",
+                    "Incorreta, pois ele deveria ter se declarado incompetente e remetido a consulta diretamente à CGJ.",
+                    "Correta, desde que a decisão seja publicada no Diário da Justiça Eletrônico para conhecimento geral.",
+                    "Incorreta, pois a submissão só é dispensada se a consulta for feita diretamente pelo Escrivão Judicial.",
+                    "Correta, pois a decisão do Juiz Corregedor Permanente em matéria de consulta é soberana e irrecorrível."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 5º, § 3º",
+                    transcription: "CONSULTAS SOBRE APLICAÇÃO OU INTERPRETAÇÃO destas Normas de Serviço serão apreciadas pelo Juiz Corregedor Permanente que, a requerimento do interessado OU de ofício SE houver dúvida fundada devidamente justificada, submeterá suas decisões à Corregedoria Geral da Justiça.",
+                    page: "05"
+                }
+            },
+            // Questão 104
+            {
+                question: "104. Durante uma correição extraordinária, o Juiz Assessor da Corregedoria encontrou resistência de um servidor em apresentar um livro obrigatório. Para garantir a ordem dos trabalhos, o juiz precisou de auxílio. Segundo as Normas, o juiz pode:",
+                options: [
+                    "Apenas reportar a resistência ao Corregedor Geral, que tomará as providências.",
+                    "Requisitar auxílio externo ou, inclusive, força policial.",
+                    "Aplicar uma multa ao servidor, a ser descontada em folha de pagamento.",
+                    "Determinar a prisão em flagrante do servidor por crime de desobediência.",
+                    "Apenas solicitar ao Juiz Corregedor Permanente da unidade que intervenha.",
+                    "Suspender a correição até que o servidor decida colaborar."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 11",
+                    transcription: "Durante os serviços correcionais, TODOS os funcionários da unidade permanecerão à disposição do Corregedor Geral da Justiça (...) SEM PREJUÍZO de requisição de auxílio externo ou de requisição de força policial.",
+                    page: "13"
+                }
+            },
+            // Questão 105
+            {
+                question: "105. A qualificação da vítima em um processo criminal deve ser lançada no sistema informatizado. Contudo, se a vítima, ao dar conta de coação ou grave ameaça, pedir para não haver identificação de seus dados e endereço, o que é necessário para que seu pedido seja atendido?",
+                options: [
+                    "A simples alegação da vítima é suficiente para a omissão dos dados.",
+                    "O pedido deve ser feito por um advogado, e o Ministério Público deve concordar.",
+                    "O juiz deve deferir o pedido.",
+                    "A autoridade policial que presidiu o inquérito deve ratificar a existência da ameaça.",
+                    "O pedido deve ser aprovado pelo Corregedor Geral da Justiça.",
+                    "A omissão dos dados é vedada, mas o juiz pode decretar segredo de justiça em todo o processo."
+                ],
+                answer: {
+                    letter: "C",
+                    article: "Art. 55, § 3º",
+                    transcription: "AS VÍTIMAS IDENTIFICADAS na DENÚNCIA ou QUEIXA, e também as TESTEMUNHAS de PROCESSO CRIMINAL (...) TERÃO suas qualificações lançadas no sistema informatizado oficial, EXCETO quando, ao darem conta de coação ou grave ameaça, APÓS deferimento do juiz, PEDIREM para NÃO haver identificação de seus dados de qualificação e endereço.",
+                    page: "46"
+                }
+            },
+             // Questão 106
+            {
+                question: "106. A empresa \"Construções Seguras Ltda.\" é parte em um processo e seu CNPJ foi cadastrado corretamente. Em outro processo, na mesma comarca mas em vara diferente, a empresa figura como terceira interessada, mas seu CNPJ não foi cadastrado. A correção dos dados:",
+                options: [
+                    "É automática, pois o sistema reconhece a identidade da pessoa jurídica e replica os dados.",
+                    "Depende de comunicação entre os escrivães das duas varas.",
+                    "Não será aplicada ao feito do outro juízo, sendo responsabilidade do interessado zelar pela correção em cada processo.",
+                    "Só ocorrerá se o juiz do segundo processo determinar a consulta ao cadastro do primeiro.",
+                    "É de responsabilidade do distribuidor, que deve unificar os cadastros da empresa.",
+                    "Ocorre mediante solicitação da parte à Secretaria de Tecnologia da Informação."
+                ],
+                answer: {
+                    letter: "C",
+                    article: "Art. 62",
+                    transcription: "Quando a MESMA PARTE estiver vinculada a processos que tramitam em OUTROS OFÍCIOS de justiça, as eventuais retificações de seus dados NÃO SERÃO aplicadas aos feitos de outro juízo.",
+                    page: "53"
+                }
+            },
+            // Questão 107
+            {
+                question: "107. Um processo físico de notificação foi concluído e os autos foram entregues definitivamente à parte requerente. Qual o procedimento do ofício de justiça em relação a este ato?",
+                options: [
+                    "A entrega será cadastrada em campos distintos, e os autos devem permanecer em cartório por 30 dias.",
+                    "A entrega será cadastrada em campos distintos, e os autos podem ser retirados de imediato.",
+                    "A entrega é registrada apenas no livro de carga, sem necessidade de cadastro no sistema.",
+                    "A entrega definitiva de autos de notificação é vedada, devendo ser arquivados.",
+                    "O cadastro é feito, mas os autos permanecem em cartório até a próxima correição.",
+                    "A parte deve assinar um termo de recebimento, que é arquivado em classificador próprio, dispensando o cadastro no sistema."
+                ],
+                answer: {
+                    letter: "A",
+                    article: "Art. 60",
+                    transcription: "A ENTREGA DEFINITIVA dos autos de notificação, interpelação, protesto ou produção antecipada de provas, quando os processos ainda tramitarem sob a FORMA FÍSICA, será cadastrada pelo ofício de justiça (...) observada a permanência em cartório durante 1 MÊS para extração de cópias e certidões pelos interessados no caso de PRODUÇÃO ANTECIPADA DE PROVA.",
+                    page: "51"
+                }
+            },
+            // Questão 108
+            {
+                question: "108. O Livro de Visitas e Correições físico de uma unidade foi encerrado após a implementação do sistema eletrônico. O Escrivão, por excesso de zelo, decidiu manter o livro físico na unidade \"para consulta permanente\". A conduta do Escrivão está:",
+                options: [
+                    "Correta, pois o livro físico deve ser mantido indefinidamente para consulta.",
+                    "Incorreta, pois o livro físico deveria ter sido imediatamente inutilizado após o encerramento.",
+                    "Incorreta, pois o livro físico deve ser encaminhado ao Arquivo Geral da comarca.",
+                    "Parcialmente correta, pois o livro deve ser mantido para consulta, mas apenas pelo prazo de 2 anos, após o qual pode ser inutilizado.",
+                    "Incorreta, pois o livro físico deveria ter sido digitalizado e apenas o arquivo digital mantido.",
+                    "Correta, desde que a manutenção permanente seja autorizada pelo Juiz Corregedor Permanente."
+                ],
+                answer: {
+                    letter: "D",
+                    article: "Art. 67, § 3º",
+                    transcription: "APÓS a digitalização e inserção do conteúdo dos livros físicos de visitas e correições no expediente administrativo digital, o suporte físico permanecerá na Unidade Judicial ou Administrativa pelo prazo de 2 ANOS, PODENDO SER INUTILIZADO (...)",
+                    page: "61"
+                }
+            },
+            // Questão 109
+            {
+                question: "109. O Escrivão Judicial, Sr. Jonas, precisa abrir um novo livro de folhas soltas. Quem é o responsável por abrir, numerar, autenticar e encerrar o livro, e qual a regra sobre a substituição de folhas danificadas?",
+                options: [
+                    "O Juiz Corregedor Permanente realiza todos os atos, sendo permitida a substituição de folhas.",
+                    "O Escrivão Judicial realiza todos os atos, sendo vedada a substituição de folhas.",
+                    "O Escrivão abre e encerra, mas o Juiz autentica, sendo permitida a substituição.",
+                    "O servidor mais antigo abre, o Escrivão encerra, e o Juiz autentica, sendo vedada a substituição.",
+                    "O Escrivão realiza todos os atos, e a substituição de folhas é permitida mediante certidão.",
+                    "O Juiz realiza a abertura e o encerramento, e o Escrivão numera e autentica."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 66",
+                    transcription: "OS LIVROS EM GERAL, INCLUSIVE de FOLHAS SOLTAS, serão abertos, numerados, autenticados e encerrados pelo ESCRIVÃO JUDICIAL, sempre na mesma oportunidade (...) VEDADA a substituição de folhas.",
+                    page: "59"
+                }
+            },
+            // Questão 110
+            {
+                question: "110. Um escrevente, ao escriturar um termo, utilizou a sigla \"ECA\" para se referir ao Estatuto da Criança e do Adolescente. O uso desta sigla é:",
+                options: [
+                    "Vedado, pois todas as referências legais devem ser escritas por extenso.",
+                    "Permitido, pois se trata de sigla adotada por órgão oficial e consagrada na área do conhecimento.",
+                    "Permitido, desde que, na primeira menção, o significado seja escrito por extenso.",
+                    "Vedado, a menos que o juiz autorize expressamente seu uso no processo.",
+                    "Permitido apenas em anotações de uso interno, mas não no corpo de atos oficiais.",
+                    "Vedado, pois apenas siglas previstas no Vocabulário Ortográfico da Língua Portuguesa são admitidas."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 82, III",
+                    transcription: "NA ESCRITURAÇÃO É VEDADA: (...) III - A utilização de abreviaturas, abreviações, acrônimos, siglas ou símbolos, EXCETUANDO-SE (...) as adotadas por órgãos oficiais e as convencionadas por determinada área do conhecimento humano;",
+                    page: "77"
+                }
+            },
+            // Questão 111
+            {
+                question: "111. O juiz da vara está em uma audiência externa e o Escrivão precisa expedir com urgência um ofício de comunicação geral, em cumprimento a um despacho anterior. O juiz não deixou o documento assinado. Como o Escrivão deve proceder?",
+                options: [
+                    "Deve aguardar o retorno do juiz para colher sua assinatura, pois não pode assinar o documento.",
+                    "Pode assinar o ofício, declarando que o faz por ordem do juiz.",
+                    "Pode utilizar uma assinatura digitalizada do juiz, previamente autorizada para tais casos.",
+                    "Deve solicitar que o juiz de uma vara vizinha assine o documento.",
+                    "Deve expedir o ofício sem assinatura, informando no corpo do texto que se trata de cumprimento de ordem judicial.",
+                    "Deve contatar o juiz por telefone para obter autorização verbal, certificando o fato no ofício."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 85",
+                    transcription: "Os mandados, as CARTAS POSTAIS, os ofícios gerais de comunicação, expedidos em cumprimento de ATO JUDICIAL, em não havendo determinação do juiz em sentido contrário, serão assinados pelos ESCRIVÃES, declarando que o fazem por ORDEM DO JUIZ.",
+                    page: "81"
+                }
+            },
+            // Questão 112
+            {
+                question: "112. A escrituração de um termo deve ser feita preferencialmente por meio eletrônico. Caso seja necessário fazê-la manualmente, qual a regra sobre a cor da tinta a ser utilizada?",
+                options: [
+                    "Apenas tinta preta indelével.",
+                    "Tinta preta ou azul, desde que seja indelével.",
+                    "Qualquer cor, exceto vermelho, para não se confundir com correções.",
+                    "Tinta azul para atos dos servidores e preta para atos do juiz.",
+                    "A cor é livre, mas deve ser a mesma em todo o documento.",
+                    "Apenas tinta azul indelével."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 80, II",
+                    transcription: "A escrituração será SEMPRE feita em vernáculo, PREFERENCIALMENTE por meio eletrônico, com tinta preta ou azul, indelével;",
+                    page: "75"
+                }
+            },
+            // Questão 113
+            {
+                question: "113. Um ofício de justiça recebeu, em um mesmo dia, os seguintes documentos para juntada em um único processo: uma petição do autor, uma petição do réu e um laudo pericial. Como o termo de juntada deve ser confeccionado?",
+                options: [
+                    "Um termo de juntada para cada petição e um para o laudo.",
+                    "Um único termo de juntada relacionando todas as três peças.",
+                    "Um termo para as petições e outro para o laudo pericial.",
+                    "O termo de juntada é lançado no verso do laudo pericial, por ser a peça mais importante.",
+                    "A juntada é apenas certificada, sem a necessidade de um termo formal.",
+                    "Nenhum termo é necessário, apenas a numeração sequencial das folhas."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 93, § 1º",
+                    transcription: "Para a juntada, na mesma oportunidade, de duas ou mais petições ou documentos, será confeccionado um ÚNICO termo de juntada com a relação das peças.",
+                    page: "91"
+                }
+            },
+            // Questão 114
+            {
+                question: "114. Um processo está aguardando o cumprimento de uma carta precatória há 40 dias. O ofício de justiça já reiterou a diligência uma vez, há 10 dias, sem obter resposta. Qual o próximo passo?",
+                options: [
+                    "Aguardar por mais 20 dias e, se não houver resposta, arquivar provisoriamente.",
+                    "Abrir conclusão ao juiz para que tome as providências cabíveis.",
+                    "Expedir uma nova reiteração, desta vez com aviso de recebimento.",
+                    "Intimar a parte interessada para que ela tome as providências para o cumprimento da precatória.",
+                    "Oficiar à Corregedoria do juízo deprecado, comunicando a morosidade.",
+                    "Certificar o ocorrido e aguardar o prazo prescricional."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 99, Parágrafo único",
+                    transcription: "Decorrido o prazo de 30 DIAS, o ofício de justiça reiterará a diligência uma ÚNICA vez e, em caso de não atendimento, será aberta conclusão ao juiz, para as providências cabíveis.",
+                    page: "96"
+                }
+            },
+            // Questão 115
+            {
+                question: "115. O ofício de justiça precisa expedir uma certidão de inteiro teor. O servidor responsável, para agilizar o trabalho, expede o documento com base exclusivamente nos dados do sistema informatizado, que estão completos e atualizados. Quem deve dar a fé pública do que consta na certidão?",
+                options: [
+                    "O Juiz da causa.",
+                    "O Escrivão Judicial.",
+                    "O próprio servidor que expediu a certidão.",
+                    "O Diretor do Fórum.",
+                    "O sistema informatizado, por meio de um código de validação eletrônica.",
+                    "Qualquer escrevente do cartório pode dar a fé pública."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 104, § 1º",
+                    transcription: "Sempre que possível, as certidões serão expedidas com base nos assentamentos constantes do sistema informatizado, cabendo ao ESCRIVÃO dar a sua FÉ PÚBLICA do que nele constar ou não (...)",
+                    page: "97"
+                }
+            },
+             // Questão 116
+            {
+                question: "116. Um processo foi extinto por abandono da causa pelo autor. A sentença transitou em julgado. Quando a extinção do processo deve ser cadastrada no sistema pelo ofício de justiça?",
+                options: [
+                    "Assim que a sentença for proferida, independentemente do trânsito em julgado.",
+                    "Apenas quando encerrado definitivamente o processo, nada mais restando a ser deliberado ou cumprido.",
+                    "Somente após o processo ser fisicamente enviado ao arquivo geral.",
+                    "Após decorridos 30 dias do trânsito em julgado.",
+                    "O cadastro da extinção é de responsabilidade do distribuidor, e não do ofício de justiça.",
+                    "Imediatamente após o trânsito em julgado, mesmo que haja custas pendentes."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 59",
+                    transcription: "(...) a extinção será cadastrada apenas quando encerrado definitivamente o processo, nada restando a ser deliberado ou cumprido pelo ofício de justiça (sentença ou acordo) (...)",
+                    page: "50"
+                }
+            },
+            // Questão 117
+            {
+                question: "117. O Juiz Corregedor Permanente da Comarca de Peruíbe, Dr. Carlos, realizou sua correição ordinária anual em 10 de dezembro de 2023. A ata foi finalizada no mesmo dia. Considerando que não há suspensão de prazos para este ato, o prazo final para encaminhamento da ata à Corregedoria Geral da Justiça foi em:",
+                options: [
+                    "24 de janeiro de 2024.",
+                    "8 de fevereiro de 2024.",
+                    "25 de dezembro de 2023.",
+                    "9 de fevereiro de 2024.",
+                    "10 de janeiro de 2024.",
+                    "10 de março de 2024."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 6º, § 4º, I",
+                    transcription: "As ATAS das correições e visitas serão encaminhadas à Corregedoria Geral da Justiça nos prazos que seguem: I - CORREIÇÃO ORDINÁRIA - ATÉ 60 DIAS após realizada;",
+                    page: "07"
+                }
+            },
+            // Questão 118
+            {
+                question: "118. Dr.ª Simone, Juíza de Direito, foi designada Corregedora Permanente da 2ª Vara Cível de Franca. Por motivo de interesse público, o Corregedor Geral da Justiça pretende alterar essa designação, nomeando outro magistrado. Para tanto, é indispensável:",
+                options: [
+                    "A concordância da Dr.ª Simone.",
+                    "A aprovação do Conselho Superior da Magistratura.",
+                    "A existência de um procedimento disciplinar contra a Dr.ª Simone.",
+                    "A solicitação da seccional da OAB de Franca.",
+                    "A aprovação unânime do Órgão Especial do Tribunal.",
+                    "A realização de uma correição extraordinária na vara."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 7º, § 1º",
+                    transcription: "O Corregedor Geral da Justiça, COM APROVAÇÃO do Conselho Superior da Magistratura, poderá, por motivo de interesse público ou conveniência da administração, alterar a designação do Corregedor Permanente.",
+                    page: "09"
+                }
+            },
+            // Questão 119
+            {
+                question: "119. A servidora Joana, ao ser removida para uma nova unidade, teve seu procedimento disciplinar encaminhado ao novo Juiz Corregedor. O procedimento foi materializado e enviado fisicamente. Ao chegar na nova unidade, o procedimento:",
+                options: [
+                    "Será novamente digitalizado e inserido no sistema.",
+                    "Tramitará fisicamente até o seu final.",
+                    "Será arquivado, e um novo procedimento digital será instaurado.",
+                    "Será devolvido à origem para que o envio seja feito eletronicamente.",
+                    "Terá sua tramitação suspensa até a uniformização dos sistemas.",
+                    "Será encaminhado à Corregedoria Geral da Justiça para definição do formato de tramitação."
+                ],
+                answer: {
+                    letter: "A",
+                    article: "Art. 16-A, II",
+                    transcription: "(Nota: O procedimento de materializar e enviar fisicamente é uma exceção. A norma não especifica o que a unidade de destino fará, mas a lógica do sistema digital é que tudo seja digitalizado. Não há artigo direto para esta resposta no PDF.)",
+                    page: "27"
+                }
+            },
+            // Questão 120
+            {
+                question: "120. O servidor público Marcos foi absolvido em uma sindicância. O Corregedor Geral da Justiça, ao analisar o caso, entendeu que a decisão foi manifestamente contrária às provas dos autos. A infração apurada ainda não prescreveu. O Corregedor Geral pode:",
+                options: [
+                    "Apenas determinar a instauração de um processo administrativo sobre os mesmos fatos.",
+                    "Reexaminar, de ofício, a decisão absolutória e, se for o caso, aplicar a sanção cabível.",
+                    "Anular a decisão e determinar que o Juiz Corregedor Permanente profira nova decisão.",
+                    "Apenas recomendar ao Juiz Corregedor Permanente que reveja sua decisão.",
+                    "Submeter o caso ao Conselho Nacional de Justiça, por erro de procedimento.",
+                    "Não pode fazer nada, pois a decisão absolutória faz coisa julgada administrativa."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 18",
+                    transcription: "Sem prejuízo da atribuição ao Juiz Corregedor Permanente, o Corregedor Geral da Justiça PODERÁ aplicar, originariamente, as sanções cabíveis e, enquanto NÃO prescrita a infração, REEXAMINAR, de ofício ou mediante provocação, decisões absolutórias ou de arquivamento.",
+                    page: "29"
+                }
+            },
+            // Questão 121
+            {
+                question: "121. O sistema informatizado de uma vara ficou indisponível. Nesse ínterim, um oficial de justiça devolveu um mandado cumprido. Onde deve ser registrado o recebimento deste mandado?",
+                options: [
+                    "No Livro de Cargas de Mandados.",
+                    "No Livro de Visitas e Correições.",
+                    "Em uma folha avulsa, que será juntada aos autos quando o sistema retornar.",
+                    "No Livro Protocolo de Autos e Papéis em Geral.",
+                    "O recebimento não pode ser formalizado até o restabelecimento do sistema.",
+                    "No verso do próprio mandado, com data e assinatura do servidor que o recebeu."
+                ],
+                answer: {
+                    letter: "D",
+                    article: "Art. 69, § 3º",
+                    transcription: "Em caso de indisponibilidade do sistema informatizado as cargas serão registradas no LIVRO PROTOCOLO DE AUTOS E PAPÉIS EM GERAL (...)",
+                    page: "64"
+                }
+            },
+            // Questão 122
+            {
+                question: "122. Um advogado, utilizando um recurso de peticionamento eletrônico, protocolou uma petição inicial sem informar o estado civil e a profissão de seu cliente, pessoa natural. A ausência desses dados:",
+                options: [
+                    "Impede a distribuição do feito, que será recusado pelo sistema.",
+                    "Torna o cadastro irregular, pois são dados obrigatórios para a qualificação da parte.",
+                    "É irrelevante, pois apenas o nome completo, CPF e endereço são obrigatórios.",
+                    "Pode ser suprida posteriormente, no prazo de 15 dias, sob pena de indeferimento da inicial.",
+                    "É permitida, desde que tais dados sejam informados na primeira audiência.",
+                    "Gera o indeferimento liminar da petição inicial pelo distribuidor."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 55, I, a",
+                    transcription: "se pessoa natural, o nome completo, o número de inscrição no CPF, nacionalidade, o estado civil, a profissão, bem como o endereço residencial ou domiciliar completo, inclusive CEP;",
+                    page: "44"
+                }
+            },
+            // Questão 123
+            {
+                question: "123. O Escrivão Judicial, ao auditar o sistema, percebeu que um estagiário, com a senha de um escrevente, juntou uma petição em um processo errado. A responsabilidade pela juntada indevida recai sobre:",
+                options: [
+                    "O estagiário, que responderá a um procedimento disciplinar próprio.",
+                    "O Escrivão Judicial, por falha na fiscalização da equipe.",
+                    "O escrevente que cedeu a senha, pois é vedado permitir que outrem a utilize.",
+                    "A Secretaria de Tecnologia da Informação, por falha na segurança do sistema.",
+                    "O Juiz Corregedor Permanente, como responsável final pela unidade.",
+                    "Ninguém, pois o ato pode ser desfeito e corrigido sem maiores consequências."
+                ],
+                answer: {
+                    letter: "C",
+                    article: "Art. 49, § 1º",
+                    transcription: "É VEDADO ao funcionário credenciado ceder a respectiva senha ou permitir que outrem, funcionário ou não, use-a para acessar indevidamente o sistema informatizado.",
+                    page: "37"
+                }
+            },
+            // Questão 124
+            {
+                question: "124. Um processo de execução criminal foi cadastrado no sistema. Qual das seguintes informações NÃO é especificamente exigida para o cadastro nesta classe processual?",
+                options: [
+                    "O nome e qualificação do sentenciado, com a filiação.",
+                    "As guias de recolhimento registradas.",
+                    "O nome e a qualificação da vítima do crime.",
+                    "Os incidentes de execução da pena.",
+                    "As progressões de regime e os benefícios concedidos.",
+                    "A discriminação das penas impostas em ordem sequencial."
+                ],
+                answer: {
+                    letter: "C",
+                    article: "Art. 54, III",
+                    transcription: "(Nota: A norma lista o que é obrigatório, e o nome da vítima não está entre os itens para execução criminal, diferentemente do processo criminal comum).",
+                    page: "42"
+                }
+            },
+            // Questão 125
+            {
+                question: "125. O Livro de Registro de Sentença deve ser formado pelas vias emitidas para tal fim. A numeração dessas vias segue qual padrão?",
+                options: [
+                    "Sequencial única e permanente.",
+                    "Renovável a cada novo livro.",
+                    "Em série anual renovável.",
+                    "Por número de processo.",
+                    "Aleatória, gerada pelo sistema.",
+                    "Renovável a cada correição ordinária."
+                ],
+                answer: {
+                    letter: "C",
+                    article: "Art. 72",
+                    transcription: "O LIVRO REGISTRO DE SENTENÇAS formar-se-á pelas vias emitidas para tal fim, numeradas em série ANUAL RENOVÁVEL (...)",
+                    page: "67"
+                }
+            },
+            // Questão 126
+            {
+                question: "126. Um escrevente, ao lavrar um termo, precisou inutilizar um espaço em branco no final da página. Qual o procedimento correto?",
+                options: [
+                    "Deixar o espaço como está, pois as assinaturas validam o final do texto.",
+                    "Carimbar a expressão \"EM BRANCO\" sobre o espaço.",
+                    "Passar um traço ou \"X\" sobre o espaço para inutilizá-lo.",
+                    "Preencher o espaço com asteriscos ou outro caractere.",
+                    "Colar uma etiqueta sobre o espaço em branco.",
+                    "A inutilização de espaços em branco é uma prática vedada."
+                ],
+                answer: {
+                    letter: "C",
+                    article: "Art. 80, IV",
+                    transcription: "Os espaços em branco e não aproveitados, nos livros e autos de processo, serão INUTILIZADOS;",
+                    page: "75"
+                }
+            },
+            // Questão 127
+            {
+                question: "127. O juiz da vara determinou, em despacho, que um ofício fosse expedido com urgência. O Escrivão preparou o documento e o assinou, declarando que o fazia por ordem do juiz. Contudo, o ofício era dirigido ao Comandante Geral da Polícia Militar. A assinatura do Escrivão foi:",
+                options: [
+                    "Válida, pois ele agiu por ordem do juiz.",
+                    "Inválida, pois documentos dirigidos a autoridades exigem a assinatura obrigatória do juiz.",
+                    "Válida, desde que o juiz rubrique o documento posteriormente.",
+                    "Inválida, pois apenas o Diretor do Fórum pode se dirigir a tal autoridade.",
+                    "Válida, pois se trata de ofício de comunicação geral.",
+                    "Inválida, pois o Escrivão só pode assinar cartas postais, e não ofícios."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 85, § 1º, III",
+                    transcription: "A SUBSCRIÇÃO DO JUIZ É OBRIGATÓRIA QUANDO: (...) III - Os documentos ou papéis forem dirigidos a autoridades (...)",
+                    page: "82"
+                }
+            },
+            // Questão 128
+            {
+                question: "128. Um processo atingiu 200 folhas. A próxima peça a ser juntada é uma petição de 1 folha. Como o ofício de justiça deve proceder?",
+                options: [
+                    "Juntar a petição, encerrando o volume com 201 folhas.",
+                    "Certificar o encerramento do primeiro volume com 200 folhas e abrir um novo volume com a petição de 1 folha.",
+                    "Devolver a petição ao advogado, informando que o volume está cheio.",
+                    "Juntar a petição no verso da folha 200.",
+                    "Apensar a petição aos autos, sem juntá-la definitivamente.",
+                    "Aguardar outras petições para formar um novo volume com um número razoável de folhas."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 89",
+                    transcription: "Os autos de processos NÃO EXCEDERÃO de 200 FOLHAS em cada volume, SALVO determinação judicial expressa em contrário ou para manter peça processual com seus documentos anexos (...)",
+                    page: "87"
+                }
+            },
+            // Questão 129
+            {
+                question: "129. Um advogado solicitou uma certidão de um processo que tramita em segredo de justiça. Ele é o procurador constituído nos autos. A expedição da certidão:",
+                options: [
+                    "Depende de despacho do juiz competente.",
+                    "Independe de despacho do juiz competente.",
+                    "Depende de autorização do Corregedor Geral da Justiça.",
+                    "É vedada, mesmo para o procurador da parte.",
+                    "Depende da concordância da parte contrária.",
+                    "Só pode ser de breve relatório, nunca de inteiro teor."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 104, § 5º",
+                    transcription: "A expedição de certidão de processos que correm em SEGREDO DE JUSTIÇA DEPENDERÁ de despacho do JUIZ competente, EXCETO se requerida por parte ou procurador regularmente habilitado nos autos.",
+                    page: "98"
+                }
+            },
+            // Questão 130
+            {
+                question: "130. O ofício de justiça expediu um mandado de penhora. A cópia do mandado, rubricada pelo emitente, foi juntada aos autos. A data do documento corresponde à data de sua emissão. Nesse caso, a certificação da emissão nos autos e a anotação no sistema são:",
+                options: [
+                    "Obrigatórias em ambos os casos.",
+                    "Dispensadas.",
+                    "Obrigatória a anotação no sistema, mas dispensada a certificação nos autos.",
+                    "Obrigatória a certificação nos autos, mas dispensada a anotação no sistema.",
+                    "Facultativas, a critério do Escrivão Judicial.",
+                    "Obrigatórias, e sua ausência invalida o ato de penhora."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 94, Parágrafo único",
+                    transcription: "DISPENSA-SE a certificação e anotação de que trata o caput com relação à emissão de documento que passe a fazer IMEDIATAMENTE parte integrante dos autos (ofícios expedidos, mandados etc.), por original ou por cópia, rubricado pelo emitente.",
+                    page: "92"
+                }
+            },
+            // Questão 131
+            {
+                question: "131. Dr.ª Beatriz, Juíza Corregedora Permanente, instaurou uma sindicância contra o servidor Carlos em 10 de janeiro de 2024. No dia 15 de janeiro, ela impôs, como medida cautelar, o afastamento de Carlos de suas funções. Em 20 de janeiro, ela revogou a medida cautelar. Quais desses atos ela deve comunicar à Corregedoria Geral da Justiça?",
+                options: [
+                    "Apenas a instauração da sindicância.",
+                    "Apenas a decisão final, quando for proferida.",
+                    "A instauração, a imposição da medida cautelar e sua revogação.",
+                    "Apenas as medidas cautelares, pois a instauração é de controle interno.",
+                    "Apenas a instauração e a decisão final, sendo as cautelares atos interlocutórios não comunicáveis.",
+                    "Nenhum dos atos, pois a comunicação só é obrigatória em caso de processo administrativo."
+                ],
+                answer: {
+                    letter: "C",
+                    article: "Art. 16",
+                    transcription: "Os Juízes Corregedores Permanentes comunicarão à Corregedoria Geral da Justiça a instauração, a decisão final e as medidas cautelares impostas ou revogadas em qualquer procedimento administrativo de natureza disciplinar (...)",
+                    page: "23"
+                }
+            },
+            // Questão 132
+            {
+                question: "132. O servidor público Jonas foi absolvido em um processo administrativo. Dois anos depois, o Corregedor Geral da Justiça, ao revisar o caso, decide reexaminar a decisão. A infração apurada prescreve em cinco anos. A atitude do Corregedor Geral é:",
+                options: [
+                    "Ilegal, pois a decisão absolutória transitou em julgado administrativamente.",
+                    "Legal, pois ele pode reexaminar decisões absolutórias enquanto não prescrita a infração.",
+                    "Ilegal, pois o prazo para reexame de ofício é de um ano.",
+                    "Legal, mas ele precisaria de provocação da parte interessada.",
+                    "Ilegal, pois só poderia reexaminar se a decisão fosse de arquivamento, e não de absolvição.",
+                    "Legal, mas a nova decisão não poderá ser mais gravosa para o servidor (vedação da reformatio in pejus na esfera administrativa)."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 18",
+                    transcription: "Sem prejuízo da atribuição ao Juiz Corregedor Permanente, o Corregedor Geral da Justiça PODERÁ (...) enquanto NÃO prescrita a infração, REEXAMINAR, de ofício ou mediante provocação, decisões absolutórias ou de arquivamento.",
+                    page: "29"
+                }
+            },
+            // Questão 133
+            {
+                question: "133. A Corregedoria Geral da Justiça está implementando a Correição Virtual. O objetivo dessa modalidade de fiscalização é:",
+                options: [
+                    "Realizar um controle temporário e pontual das unidades com baixo desempenho.",
+                    "Substituir completamente as correições presenciais, que serão extintas.",
+                    "Exercer um controle permanente das atividades subordinadas à sua disciplina.",
+                    "Fiscalizar exclusivamente os processos que tramitam em meio eletrônico.",
+                    "Permitir que os próprios Juízes Corregedores Permanentes realizem suas correições anuais de forma remota.",
+                    "Coletar dados apenas para fins estatísticos, sem caráter correcional ou punitivo."
+                ],
+                answer: {
+                    letter: "C",
+                    article: "Art. 6º, § 5º",
+                    transcription: "A Corregedoria Geral da Justiça implementará, GRADATIVAMENTE, a CORREIÇÃO VIRTUAL, com vistas ao controle permanente das atividades subordinadas à sua disciplina.",
+                    page: "08"
+                }
+            },
+            // Questão 134
+            {
+                question: "134. Um advogado, em nome de uma associação não registrada formalmente (ente despersonalizado), ajuíza uma ação. Ao realizar o cadastro, o servidor fica em dúvida sobre qual dado de identificação utilizar. Para pessoas jurídicas ou assemelhadas, qual dado é obrigatório?",
+                options: [
+                    "O número de inscrição no CNPJ.",
+                    "O número de registro no cartório de títulos e documentos.",
+                    "O CPF do presidente ou representante legal.",
+                    "O número do alvará de funcionamento.",
+                    "A data da ata de fundação.",
+                    "O endereço da sede, sendo o CNPJ facultativo para entes despersonalizados."
+                ],
+                answer: {
+                    letter: "A",
+                    article: "Art. 55, I, b",
+                    transcription: "se pessoa jurídica ou assemelhada, sua firma ou denominação, o número de inscrição no CNPJ e o endereço da sede, inclusive CEP.",
+                    page: "44"
+                }
+            },
+            // Questão 135
+            {
+                question: "135. O Escrivão Judicial, Sr. Mário, precisa inutilizar um Livro de Cargas de Autos cujo último registro foi feito há 3 anos. Ele já reputou o livro como sem utilidade para conservação. Qual o próximo passo para a inutilização?",
+                options: [
+                    "Inutilizar o livro e certificar o ato, comunicando posteriormente ao juiz.",
+                    "Obter prévia autorização do Juiz Corregedor Permanente.",
+                    "Obter autorização do Corregedor Geral da Justiça.",
+                    "Publicar um edital de descarte de documentos.",
+                    "Aguardar o prazo de 5 anos do último registro.",
+                    "Digitalizar o livro antes de inutilizá-lo."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 74, § 2º",
+                    transcription: "(...) poderão ser inutilizados, mediante PRÉVIA autorização do Juiz Corregedor Permanente.",
+                    page: "70"
+                }
+            },
+             // Questão 136
+            {
+                question: "136. Um ofício expedido pelo juízo continha a assinatura do juiz. O Escrivão, por praxe, certificou a autenticidade da firma. Contudo, a unidade já utiliza o sistema de assinatura por certificação digital. A certificação de autenticidade da assinatura do juiz pelo Escrivão foi:",
+                options: [
+                    "Obrigatória, como dupla garantia de segurança.",
+                    "Desnecessária e dispensada pela norma em ofícios com assinatura digital.",
+                    "Obrigatória, pois a assinatura digital não dispensa a fé pública do Escrivão.",
+                    "Desnecessária, mas recomendada para documentos enviados a outros estados.",
+                    "Obrigatória, a menos que o destinatário do ofício também utilize o sistema do TJSP.",
+                    "Desnecessária, mas o Escrivão deveria ter colhido a assinatura física do juiz ao lado da digital."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 84, § 2º",
+                    transcription: "Nos ofícios de justiça contemplados com sistema informatizado oficial, que permita a utilização da ferramenta consistente na assinatura por certificação digital, DISPENSA-SE a certificação de autenticidade da assinatura do juiz.",
+                    page: "81"
+                }
+            },
+            // Questão 137
+            {
+                question: "137. Um escrevente lavrou um termo de audiência e, ao final, colheu as assinaturas dos presentes. No entanto, esqueceu de identificar as assinaturas com o nome por extenso dos signatários. Essa omissão:",
+                options: [
+                    "É irrelevante, pois as assinaturas são suficientes para validar o ato.",
+                    "Contraria a norma, que exige que as assinaturas sejam identificadas com o nome por extenso.",
+                    "Pode ser suprida por uma certidão posterior do escrevente, identificando os signatários.",
+                    "Só é um problema se alguma das partes impugnar a autenticidade do termo.",
+                    "É permitida, desde que as partes tenham apresentado seus documentos de identificação no início da audiência.",
+                    "Contraria a norma, mas pode ser sanada se as rubricas forem legíveis."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 80, V",
+                    transcription: "As assinaturas deverão ser colhidas IMEDIATAMENTE após a lavratura do ato ou termo, e identificadas com o nome POR EXTENSO do signatário.",
+                    page: "75"
+                }
+            },
+            // Questão 138
+            {
+                question: "138. O ofício de justiça recebeu uma petição via fac-símile diretamente na vara às 17:00. Qual a primeira providência a ser tomada pelo servidor que a recebeu?",
+                options: [
+                    "Aguardar a chegada dos originais para juntar ambos ao mesmo tempo.",
+                    "Lançar imediatamente um número de protocolo no corpo do documento recebido.",
+                    "Encaminhar o documento ao setor de protocolo geral do fórum.",
+                    "Juntar o documento aos autos, certificando o recebimento por fac-símile.",
+                    "Contatar o advogado para que envie a petição por meio eletrônico, por ser o meio preferencial.",
+                    "Digitalizar o documento e inseri-lo no processo, descartando o papel do fac-símile."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 93, § 3º",
+                    transcription: "Recebidas petições via fac-símile ou por correio eletrônico (e-mail) diretamente no ofício de justiça ou na vara, SERÁ IMEDIATAMENTE lançado número de protocolo NO CORPO do documento (...)",
+                    page: "91"
+                }
+            },
+            // Questão 139
+            {
+                question: "139. O juiz da vara proferiu uma decisão extinguindo o processo em que houve a estabilização da tutela antecipada, na forma do artigo 304 do CPC. Como essa decisão deve ser registrada?",
+                options: [
+                    "Como decisão interlocutória, no livro correspondente.",
+                    "Registra-se como sentença.",
+                    "Não é registrada, apenas cadastrada no sistema como \"extinção por estabilização\".",
+                    "É averbada à decisão que concedeu a tutela antecipada.",
+                    "É registrada em um livro específico para decisões de tutela de urgência.",
+                    "O registro é dispensado, valendo a publicação no DJE como registro oficial."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 72, § 8º",
+                    transcription: "Registra-se como sentença a decisão que extingue o processo em que houve estabilização da lide, na forma do artigo 304 do Código de Processo Civil.",
+                    page: "68"
+                }
+            },
+            // Questão 140
+            {
+                question: "140. A servidora Ana precisa expedir uma certidão de objeto e pé solicitada por e-mail pela 1ª Vara Criminal de Campinas. O pedido chegou na segunda-feira. O prazo para atendimento é de 5 dias. Como esse prazo é contado?",
+                options: [
+                    "Em dias corridos, terminando no sábado e sendo prorrogado para a segunda-feira seguinte.",
+                    "Em dias úteis.",
+                    "Em horas, totalizando 120 horas a partir do recebimento do e-mail.",
+                    "Em dias corridos, sem prorrogação.",
+                    "O prazo é de 3 dias úteis para pedidos por e-mail.",
+                    "O prazo é de 24 horas para pedidos entre varas da mesma especialidade."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 104, § 3º",
+                    transcription: "Serão atendidos em 5 DIAS ÚTEIS os pedidos de certidões de OBJETO E PÉ formulados pelo correio eletrônico (e-mail) institucional de um ofício de justiça para outro.",
+                    page: "97"
+                }
+            },
+             // Questão 141
+            {
+                question: "141. Dr. Ricardo, Juiz Corregedor Permanente, ao realizar a correição ordinária, deve seguir um modelo de termo. Quem disponibiliza esse termo padrão de correição?",
+                options: [
+                    "O Conselho Nacional de Justiça.",
+                    "A Presidência do Tribunal de Justiça.",
+                    "A Escola Paulista da Magistratura.",
+                    "A Corregedoria Geral da Justiça.",
+                    "O próprio juiz pode elaborar seu termo, desde que contenha os itens essenciais.",
+                    "A Ordem dos Advogados do Brasil, em conjunto com o Ministério Público."
+                ],
+                answer: {
+                    letter: "D",
+                    article: "Art. 8º, § 2º",
+                    transcription: "O Juiz Corregedor Permanente seguirá o termo padrão de correição disponibilizado pela Corregedoria Geral da Justiça.",
+                    page: "10"
+                }
+            },
+            // Questão 142
+            {
+                question: "142. O servidor público Jonas foi punido com a pena de repreensão em uma sindicância. A decisão transitou em julgado. O Juiz Corregedor Permanente, além de comunicar a decisão à Corregedoria Geral da Justiça (DICOGE), deve também:",
+                options: [
+                    "Informar a Secretaria competente da área de recursos humanos, pois a decisão afeta a folha funcional do servidor.",
+                    "Publicar a decisão no Diário da Justiça Eletrônico para dar publicidade à sanção.",
+                    "Comunicar o chefe imediato do servidor para que ele fiscalize seu comportamento.",
+                    "Apenas arquivar os autos, pois a repreensão não exige comunicação a outros órgãos.",
+                    "Informar o sindicato da categoria ao qual o servidor é filiado.",
+                    "Inscrever o nome do servidor em um cadastro de servidores punidos, de acesso restrito."
+                ],
+                answer: {
+                    letter: "A",
+                    article: "Art. 16, Parágrafo único",
+                    transcription: "Qualquer decisão em apuração preliminar, sindicância ou processo administrativo que AFETE a folha funcional do servidor, como afastamentos e punições aplicadas ou cumpridas, será informada à Secretaria competente da área de recursos humanos.",
+                    page: "23"
+                }
+            },
+            // Questão 143
+            {
+                question: "143. Uma carta precatória foi cadastrada no sistema, mas o servidor esqueceu de anotar um dado essencial. Qual dos seguintes dados é especificamente exigido para o cadastro de cartas precatórias?",
+                options: [
+                    "O nome do advogado da parte deprecante.",
+                    "O valor das custas de expedição na origem.",
+                    "A indicação completa do juízo deprecante e a diligência deprecada.",
+                    "A data da distribuição do processo principal.",
+                    "O endereço de e-mail do juiz deprecante.",
+                    "O número do telefone do oficial de justiça da comarca de origem."
+                ],
+                answer: {
+                    letter: "C",
+                    article: "Art. 58",
+                    transcription: "AS CARTAS PRECATÓRIAS serão cadastradas no sistema informatizado seguindo as mesmas regras dos PROCESSOS COMUNS, consignando-se, ainda: A indicação COMPLETA do juízo deprecante (...) A natureza da ação; e A diligência deprecada.",
+                    page: "50"
+                }
+            },
+            // Questão 144
+            {
+                question: "144. O Escrivão Judicial, ao conferir os livros da unidade, notou que o Livro de Registro de Sentença estava com uma folha rasgada. Ele comunicou imediatamente ao Juiz Corregedor Permanente. A restauração do livro será feita:",
+                options: [
+                    "Pelo próprio Escrivão, à vista dos elementos existentes, sem necessidade de supervisão.",
+                    "Sob a supervisão do juiz, à vista dos elementos existentes.",
+                    "Pela Corregedoria Geral da Justiça, que enviará uma equipe técnica.",
+                    "O livro deve ser encerrado e um novo deve ser aberto, transcrevendo-se os registros.",
+                    "Por uma empresa especializada em restauração de documentos, contratada pelo Tribunal.",
+                    "A folha deve ser substituída por uma nova, com a transcrição do conteúdo, certificando-se o ocorrido."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 74, § 1º",
+                    transcription: "O desaparecimento e a danificação de qualquer livro serão comunicados IMEDIATAMENTE ao Juiz Corregedor Permanente. A sua restauração será feita desde logo, sob a supervisão do juiz E à vista dos elementos existentes.",
+                    page: "70"
+                }
+            },
+            // Questão 145
+            {
+                question: "145. Um ofício de justiça expediu um mandado de prisão. A subscrição de qual autoridade é obrigatória neste documento?",
+                options: [
+                    "Do Escrivão Judicial, por ordem do juiz.",
+                    "Do Juiz.",
+                    "Do Diretor do Fórum.",
+                    "Do Oficial de Justiça que irá cumprir o mandado.",
+                    "Do representante do Ministério Público.",
+                    "Do Chefe de Seção do cartório."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 85, § 1º, I",
+                    transcription: "A SUBSCRIÇÃO DO JUIZ É OBRIGATÓRIA QUANDO: I - A lei ou estas Normas de Serviço expressamente o exigirem (por exemplo, (...) prisão, contramandado de prisão e alvará de soltura (...))",
+                    page: "82"
+                }
+            },
+             // Questão 146
+            {
+                question: "146. Um processo físico de produção antecipada de provas foi concluído. Os autos foram entregues definitivamente à parte requerente. Por quanto tempo os autos devem permanecer em cartório para extração de cópias e certidões pelos interessados?",
+                options: [
+                    "Não há prazo de permanência, a entrega é imediata.",
+                    "15 dias.",
+                    "1 mês.",
+                    "60 dias.",
+                    "6 meses.",
+                    "Até o trânsito em julgado da ação principal que vier a ser ajuizada."
+                ],
+                answer: {
+                    letter: "C",
+                    article: "Art. 60",
+                    transcription: "(...) observada a permanência em cartório durante 1 MÊS para extração de cópias e certidões pelos interessados no caso de PRODUÇÃO ANTECIPADA DE PROVA.",
+                    page: "51"
+                }
+            },
+            // Questão 147
+            {
+                question: "147. O servidor Carlos, ao autuar uma petição inicial, percebeu que a etiqueta oriunda do distribuidor estava com o nome do autor grafado incorretamente. A quem compete cadastrar a retificação do nome no sistema informatizado?",
+                options: [
+                    "Ao distribuidor, que deve ser oficiado para corrigir o cadastro original.",
+                    "Ao próprio ofício de justiça, que pode cadastrar diretamente a retificação no sistema.",
+                    "Ao advogado da parte, que deve fazer a correção via peticionamento eletrônico.",
+                    "Ao Juiz Corregedor Permanente, único com perfil para alterar dados após a distribuição.",
+                    "À Secretaria de Tecnologia da Informação (STI), mediante solicitação do Escrivão.",
+                    "A correção não pode ser feita, devendo o erro ser certificado nos autos."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 61, I",
+                    transcription: "COMPETE AOS OFÍCIOS DE JUSTIÇA: I - CADASTRAR diretamente no sistema informatizado oficial qualquer dos dados constantes dos arts. 54 e 55, quando forem conhecidas, necessitarem de retificação ou sofrerem alteração APÓS a distribuição;",
+                    page: "52"
+                }
+            },
+            // Questão 148
+            {
+                question: "148. O Juiz Corregedor Permanente, Dr. Fábio, está se preparando para a correição ordinária anual, agendada para 12 de dezembro. Ele determinou a publicação do edital no DJE e a afixação no átrio do fórum no dia 25 de novembro. Qual outra providência obrigatória ele deve tomar para anunciar a correição?",
+                options: [
+                    "Comunicar a respectiva subseção da Ordem dos Advogados do Brasil.",
+                    "Enviar convites pessoais aos advogados que mais atuam na vara.",
+                    "Comunicar a Defensoria Pública e o Ministério Público.",
+                    "Publicar o edital em um jornal de grande circulação na comarca.",
+                    "Nenhuma outra providência é necessária.",
+                    "Comunicar a Presidência do Tribunal de Justiça."
+                ],
+                answer: {
+                    letter: "A",
+                    article: "Art. 8º, § 1º",
+                    transcription: "A CORREIÇÃO ORDINÁRIA será anunciada por EDITAL, afixado no átrio do fórum e publicado no Diário da Justiça Eletrônico, com PELO MENOS 15 DIAS de antecedência, bem como comunicada à Ordem dos Advogados do Brasil da respectiva subseção.",
+                    page: "10"
+                }
+            },
+            // Questão 149
+            {
+                question: "149. Durante uma visita correcional, o Juiz Corregedor Permanente, Dr. Vítor, notou que o Livro de Cargas de Mandados estava desatualizado. Ele determinou a imediata regularização. A obrigatoriedade de manter este livro, no entanto, é excepcionada quando:",
+                options: [
+                    "A comarca possui menos de 5 oficiais de justiça.",
+                    "A vara é atendida pela Seção Administrativa de Distribuição de Mandados.",
+                    "Todos os mandados são expedidos com assinatura digital.",
+                    "A comarca é de vara única.",
+                    "A unidade judicial possui baixo volume de expedição de mandados.",
+                    "O controle de cargas é feito por um sistema de software não oficial, mas autorizado pelo juiz."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 64, I",
+                    transcription: "OS OFÍCIOS DE JUSTIÇA MANTERÃO TAMBÉM: I - Livro de Cargas de Mandados, SALVO SE as respectivas varas forem atendidas pelas Seções Administrativa de Distribuição de Mandados;",
+                    page: "57"
+                }
+            },
+            // Questão 150
+            {
+                question: "150. A servidora Helena, ao lavrar um termo, utilizou a expressão \"data venia\" em latim. O uso de expressões estrangeiras na escrituração é:",
+                options: [
+                    "Vedado em qualquer hipótese, devendo-se usar apenas o vernáculo.",
+                    "Permitido, desde que sejam expressões de uso consagrado no meio jurídico.",
+                    "Vedado, a menos que a tradução seja inserida entre parênteses.",
+                    "Permitido apenas para citações diretas de doutrina ou jurisprudência estrangeira.",
+                    "Permitido, mas deve ser evitado, dando-se preferência ao vernáculo.",
+                    "Vedado para servidores, sendo uma prerrogativa apenas de juízes e membros do Ministério Público."
+                ],
+                answer: {
+                    letter: "B",
+                    article: "Art. 82, III (Exceção)",
+                    transcription: "(Nota: Embora a norma vede expressões estrangeiras, ela excetua as \"convencionadas por determinada área do conhecimento humano\", o que inclui termos jurídicos em latim de uso corrente).",
+                    page: "77"
+                }
+            }
+
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+        const submitBtn = document.getElementById('submit-btn');
+
+        function buildQuiz() {
+            quizData.forEach((data, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.classList.add('bg-white', 'p-6', 'rounded-lg', 'shadow-md');
+                questionElement.id = `question-${index}`;
+
+                let optionsHTML = '';
+                const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+                data.options.forEach((option, optionIndex) => {
+                    optionsHTML += `
+                        <label class="flex items-center space-x-3 p-3 rounded-md transition-colors duration-200 hover:bg-gray-100 cursor-pointer">
+                            <input type="radio" name="question${index}" value="${letters[optionIndex]}" class="form-radio h-5 w-5 text-indigo-600">
+                            <span class="text-gray-700">${option}</span>
+                        </label>
+                    `;
+                });
+
+                questionElement.innerHTML = `
+                    <p class="font-semibold text-lg text-gray-800 mb-4">${data.question}</p>
+                    <div class="space-y-2 options-container">${optionsHTML}</div>
+                    <div class="mt-4 p-4 border-l-4 border-gray-200 bg-gray-50 rounded-md answer-block">
+                        <p class="font-bold text-green-700">Resposta Correta: ${data.answer.letter}</p>
+                        <p class="mt-2 text-sm text-gray-600"><strong>Artigo:</strong> ${data.answer.article}</p>
+                        <p class="mt-1 text-sm text-gray-600"><strong>Transcrição:</strong> <em>"${data.answer.transcription}"</em></p>
+                        <p class="mt-1 text-sm text-gray-600"><strong>Página:</strong> ${data.answer.page}</p>
+                    </div>
+                `;
+                quizContainer.appendChild(questionElement);
+            });
+        }
+
+        submitBtn.addEventListener('click', () => {
+            quizData.forEach((data, index) => {
+                const questionElement = document.getElementById(`question-${index}`);
+                const answerBlock = questionElement.querySelector('.answer-block');
+                answerBlock.classList.add('show');
+                
+                const selectedOption = document.querySelector(`input[name="question${index}"]:checked`);
+                const allLabels = questionElement.querySelectorAll('label');
+
+                allLabels.forEach(label => {
+                    const input = label.querySelector('input');
+                    if (input.value === data.answer.letter) {
+                        label.classList.add('correct-answer');
+                    }
+                });
+
+                if (selectedOption && selectedOption.value !== data.answer.letter) {
+                    selectedOption.parentElement.classList.add('incorrect-answer');
+                }
+            });
+            submitBtn.textContent = "Respostas Verificadas";
+            submitBtn.disabled = true;
+            submitBtn.classList.add('bg-gray-400', 'cursor-not-allowed');
+        });
+
+        // Inicializa o quiz ao carregar a página
+        buildQuiz();
+    </script>
+</body>
+</html>
